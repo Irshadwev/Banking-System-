@@ -24,8 +24,5 @@ class CurrentAccount(Account):
     def calculate_interest(self):
         pass
 
-    def account_info(self): 
-        return (
-                f"Owner: {self._account_owner._name}"
-                f"\nAccount Number: {self.account_number}"
-                f"\tBalance: {self.account_balance}{self.account_currency}")
+    def account_info(self):
+        return super().account_info()

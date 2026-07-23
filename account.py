@@ -48,7 +48,7 @@ class Account(ABC):
     
     @account_balance.setter
     def account_balance(self, amount):
-        if not isinstance(amount, int) or amount <= 0:
+        if not isinstance(amount, int) or amount < 0:
             raise ValueError("Invalid Amount")
         else:
             self._account_balance = amount
@@ -64,6 +64,13 @@ class Account(ABC):
     @abstractmethod
     def calculate_interest(self):
         pass
+
+    @abstractmethod
+    def account_info(self):
+        return (
+                f"Owner: {self._account_owner._name}"
+                f"\nAccount Number: {self.account_number}"
+                f"\tBalance: {self.account_balance}{self.account_currency}")
 
 
 
