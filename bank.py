@@ -21,11 +21,12 @@ class Bank:
 
 # Customer 
     def register_customer(self, customer_obj):
-        if isinstance(customer_obj, Customer):
-            self.customers.append(customer_obj)
-        if customer_obj in self.accounts:
-            raise ValueError("Account already exists!")
-
+        if not isinstance(customer_obj, Customer):
+            raise ValueError("Invalid customer object!")
+        if any(c.id == customer_obj.id for c in self.customers):
+            raise ValueError("Customer already registered!")
+        self.customers.append(customer_obj)
+           
     def display_customers(self):
         if self.customers == []:
             return "Here is no customer in the list!"
@@ -40,7 +41,7 @@ class Bank:
                     return "Here is no customer in the list!"
         else:
             for customer in self.customers:
-                if customer._id == id:
+                if customer.id == id:
                     return customer.customer_info()
             else:
                 raise ValueError("Invalid")
@@ -53,7 +54,8 @@ class Bank:
             raise ValueError("Customer is not registered!")
          if account in self.accounts:
             raise ValueError("Account already exists!")
-         self.accounts.append(account)
+         else:
+            self.accounts.append(account)
 
     def display_accounts(self):
         if not self.accounts:
@@ -65,9 +67,14 @@ class Bank:
             return "\n".join(data)
 
     def search_account(self, account_number):
-        for account in self.accounts:
-            if account.account_number == account_number:
-                return account.account_info()
+        if self.accounts == []:
+            return "Here is no Account in the list!"
+        else:
+            for account in self.accounts:
+                if account.account_number == account_number:
+                    return account.account_info()
+            else:
+                raise ValueError("Invalid")
 
     def total_customers(self):
         return len(self.customers)
